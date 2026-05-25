@@ -1,0 +1,63 @@
+# ============================================================
+# Video Pipeline - Configuration
+# ============================================================
+# Copy this file to config.yaml and fill in your API keys.
+# All services below are accessible from China's domestic network.
+
+# === Video Analysis: 硅基流动 (SiliconFlow) ===
+# Domestic accessible, OpenAI-compatible, uses Qwen-VL vision models.
+# Registration: https://cloud.siliconflow.cn
+# New users get 2000万 tokens free.
+siliconflow_api_key: "sk-..."
+
+# === Video Generation: 即梦/Seedance via 火山引擎 ===
+# Registration: https://console.volcengine.com/ark
+# Search and enable "doubao-seedance-1.5-pro" model.
+# New users get free trial tokens.
+seedance_api_key: "..."
+
+# === Video Download ===
+# yt-dlp handles Douyin downloads natively, no API key needed.
+
+# === Video Discovery ===
+discovery:
+  keywords:
+    - "治愈风景"
+    - "航拍中国"
+    - "最美日落"
+    - "云海日出"
+    - "旅行打卡"
+    - "自然风光"
+    - "川西自驾"
+    - "新疆旅游"
+    - "西藏风光"
+    - "云南风景"
+  max_per_keyword: 5
+  min_likes: 1000
+
+# === Video Analysis Settings ===
+analysis:
+  # Vision model (SiliconFlow available models):
+  # - Qwen/Qwen3-VL-32B-Instruct  (best)
+  # - Qwen/Qwen2.5-VL-32B-Instruct
+  # - Qwen/Qwen2-VL-7B-Instruct   (faster, smaller)
+  model: "Qwen/Qwen3-VL-32B-Instruct"
+  max_keyframes: 15
+  sample_interval: 2
+  scene_threshold: 0.3
+
+# === Video Generation Settings ===
+generation:
+  # Seedance model on 火山引擎:
+  # - doubao-seedance-1.5-pro
+  model: "doubao-seedance-1.5-pro"
+  max_clip_duration: 8
+  resolution: "720p"
+  poll_interval: 5
+
+# === Post-processing ===
+postprocess:
+  add_music: true
+  add_text: true
+  output_resolution: "1920x1080"
+  output_fps: 30
